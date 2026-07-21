@@ -49,9 +49,13 @@
   @media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important;} }
 
   /* nav */
-  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;}
+  .brand{display:flex;align-items:center;gap:10px;}
   .logo{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.06em;}
+  .nav-chip{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:#0B6FAE;background:rgba(80,176,240,.12);padding:3px 8px;border-radius:999px;}
   .navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted);}
+  .navlinks a:hover{color:var(--ink);}
   @media (max-width:760px){ .navlinks{display:none;} }
 
   /* hero */
@@ -69,6 +73,8 @@
   .system .eyebrow{color:var(--cyan);}
   .system h2{color:var(--paper);font-size:clamp(22px,3vw,30px);margin:14px 0 10px;}
   .system-sub{color:#AEB6BE;font-size:14px;max-width:520px;margin-bottom:44px;}
+  .system-link{color:var(--cyan);font-weight:600;white-space:nowrap;}
+  .system-link:hover{text-decoration:underline;}
   .readout{display:flex;align-items:center;gap:0;flex-wrap:wrap;}
   .stage{background:rgba(255,255,255,.04);border:1px solid var(--deep-line);border-radius:10px;
     padding:16px 18px;flex:1;min-width:150px;}
@@ -117,11 +123,14 @@
 
 <div class="wrap">
   <nav>
-    <span class="logo">YSLK</span>
-    <div class="navlinks">
-      <span>Home</span><span>The System</span><span>Products</span>
+    <div class="brand">
+      <span class="logo">YSLK</span>
+      <span class="nav-chip">System online</span>
     </div>
-    <button class="btn btn-yellow">Book your audit</button>
+    <div class="navlinks">
+      <a href="index.html">Home</a><a href="the-system.html">The System</a><a href="index.html#products">Products</a>
+    </div>
+    <a class="btn btn-yellow" href="book-audit.html">Book your audit</a>
   </nav>
 </div>
 
@@ -131,16 +140,16 @@
     <div class="hero-word">YISLAAIK<span>!</span></div>
     <h1>That's what happens when your website, Meta and Google finally work together.</h1>
     <p class="hero-sub">We build the systems that let small businesses scale and automate their marketing — intelligently, sustainably, without duct tape.</p>
-    <button class="btn btn-yellow">Book your audit</button>
+    <a class="btn btn-yellow" href="book-audit.html">Book your audit</a>
     <p class="hero-cta-note">Start with a straight look at what you've already got.</p>
   </div>
 </section>
 
-<section class="system">
+<section class="system" id="the-system">
   <div class="wrap">
     <p class="eyebrow">The system</p>
     <h2>One system. Six modules. Zero guesswork.</h2>
-    <p class="system-sub">Every engagement starts the same way — we map what exists before anything gets built or spent.</p>
+    <p class="system-sub">Every engagement starts the same way — we map what exists before anything gets built or spent. <a class="system-link" href="the-system.html">See the full breakdown →</a></p>
     <div class="readout">
       <div class="stage">
         <div class="name">AUDIT</div>
@@ -166,7 +175,7 @@
   </div>
 </section>
 
-<section class="products">
+<section class="products" id="products">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Products</p>
@@ -179,14 +188,14 @@
         <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 3h6v3H9z"></path><path d="m9 13 2 2 4-4"></path></svg></div>
         <h3>Audit</h3>
         <p>Know what you've already got before you spend on anything else.</p>
-        <a class="view" href="#">View</a>
+        <a class="view" href="product-audit.html">View</a>
       </div>
 
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 6 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-6-3.5-9s1-6.5 3.5-9"></path></svg></div>
         <h3>Website</h3>
         <p>Build new, or fix and finish what's already there.</p>
-        <a class="view" href="#">View</a>
+        <a class="view" href="product-website.html">View</a>
       </div>
 
       <div class="card">
@@ -200,21 +209,21 @@
         <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.35-4.35"></path></svg></div>
         <h3>Google</h3>
         <p>Business profile, GA4, tag manager — all wired and verified.</p>
-        <a class="view" href="#">View</a>
+        <a class="view" href="product-google.html">View</a>
       </div>
 
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r=".6"></circle></svg></div>
         <h3>SEO &amp; visibility</h3>
         <p>Keywords and on-page work, once the base is solid.</p>
-        <a class="view" href="#">View</a>
+        <a class="view" href="product-seo.html">View</a>
       </div>
 
       <div class="card">
         <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"></path><path d="M15 7h6v6"></path></svg></div>
         <h3>Growth retainer</h3>
         <p>Ongoing ad management once everything's proven to work.</p>
-        <a class="view" href="#">View</a>
+        <a class="view" href="product-growth.html">View</a>
       </div>
 
     </div>
@@ -224,7 +233,7 @@
 <section class="cta-band">
   <div class="wrap">
     <h2>Ready to stop guessing?</h2>
-    <button class="btn btn-dark">Book your audit</button>
+    <a class="btn btn-dark" href="book-audit.html">Book your audit</a>
   </div>
 </section>
 

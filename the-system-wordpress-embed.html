@@ -1,0 +1,199 @@
+<!--
+  YSLK — The System, portable build for WordPress.
+  Paste into a single Custom HTML block (or Elementor/Divi HTML widget) on
+  its own WordPress page. Scoped under .yslk-site like the other portable
+  builds. Swap /book-audit/ etc. hrefs for real slugs before publishing.
+-->
+<div class="yslk-site yslk-thesystem">
+<style>
+  .yslk-site{
+    --ink:#14171A; --paper:#FFFFFF; --mist:#F3F6F9; --line:#E3E8EC;
+    --yellow:#F4C005; --cyan:#50B0F0; --cyan-ink:#0B6FAE; --deep:#0E1116; --deep-line:rgba(255,255,255,.14);
+    --muted:#5B6570;
+    --display:'Orbitron',sans-serif; --body:'Manrope',sans-serif; --mono:'JetBrains Mono',monospace;
+    font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  .yslk-site *{box-sizing:border-box;}
+  .yslk-site h1,.yslk-site h2,.yslk-site h3{margin:0;font-weight:800;letter-spacing:-0.01em;}
+  .yslk-site p{margin:0;}
+  .yslk-site a{color:inherit;text-decoration:none;}
+  .yslk-site .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .yslk-site .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .yslk-site .btn{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-weight:700;
+    font-size:14px;padding:13px 22px;border-radius:8px;border:none;cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .yslk-site .btn:hover{transform:translateY(-1px);}
+  .yslk-site .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+  .yslk-site .btn-yellow{background:var(--yellow);color:var(--ink);}
+  .yslk-site .btn-yellow:hover{box-shadow:0 6px 18px rgba(244,192,5,.35);}
+  .yslk-site .btn-dark{background:var(--ink);color:var(--paper);}
+  .yslk-site .btn-dark:hover{box-shadow:0 6px 18px rgba(20,23,26,.25);}
+  @media (prefers-reduced-motion: reduce){ .yslk-site *{transition:none !important;} }
+
+  .yslk-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;}
+  .yslk-brand{display:flex;align-items:center;gap:10px;}
+  .yslk-site .logo{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.06em;}
+  .yslk-chip{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--cyan-ink);background:rgba(80,176,240,.12);padding:3px 8px;border-radius:999px;}
+  .yslk-navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted);}
+  .yslk-navlinks a:hover{color:var(--ink);}
+  @media (max-width:760px){ .yslk-navlinks{display:none;} }
+  .yslk-breadcrumb{font-size:13px;color:var(--muted);margin-bottom:18px;}
+  .yslk-breadcrumb a:hover{color:var(--ink);}
+
+  .yslk-intro{padding:20px 0 48px;}
+  .yslk-intro h1{font-size:clamp(30px,5vw,44px);margin-bottom:14px;max-width:640px;}
+  .yslk-intro .sub{font-size:16px;color:var(--muted);max-width:600px;}
+
+  .yslk-system{background:var(--deep);color:var(--paper);padding:64px 0;}
+  .yslk-system .eyebrow{color:var(--cyan);margin-bottom:10px;}
+  .yslk-system h2{color:var(--paper);font-size:clamp(20px,2.6vw,26px);margin-bottom:36px;max-width:560px;}
+  .yslk-hierarchy{display:flex;flex-direction:column;align-items:center;gap:0;}
+  .yslk-h-node{background:rgba(255,255,255,.04);border:1px solid var(--deep-line);border-radius:12px;
+    padding:20px 24px;width:100%;max-width:420px;text-align:center;}
+  .yslk-h-node .name{font-family:var(--mono);font-size:14px;letter-spacing:.03em;margin-bottom:8px;}
+  .yslk-h-node .status{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+    text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-bottom:10px;}
+  .yslk-status-cyan{background:rgba(80,176,240,.16);color:var(--cyan);}
+  .yslk-status-yellow{background:rgba(244,192,5,.16);color:var(--yellow);}
+  .yslk-h-node .desc{font-size:12.5px;color:#AEB6BE;line-height:1.5;}
+  .yslk-h-connector{height:28px;width:1px;background:var(--deep-line);}
+  .yslk-tier-group{display:flex;gap:14px;width:100%;max-width:720px;flex-wrap:wrap;justify-content:center;}
+  .yslk-tier-group .yslk-h-node{flex:1;min-width:200px;max-width:none;}
+  @media (max-width:700px){ .yslk-tier-group{flex-direction:column;align-items:center;} .yslk-tier-group .yslk-h-node{width:100%;} }
+
+  .yslk-explain{padding:64px 0;}
+  .yslk-explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  @media (max-width:760px){ .yslk-explain-grid{grid-template-columns:1fr;} }
+  .yslk-explain-card h3{font-size:18px;margin-bottom:12px;}
+  .yslk-explain-card p{font-size:14.5px;color:var(--muted);line-height:1.65;}
+
+  .yslk-cta-band{background:var(--yellow);padding:56px 0;text-align:center;}
+  .yslk-cta-band h2{font-size:clamp(22px,3vw,30px);margin-bottom:20px;}
+
+  .yslk-footer{padding:36px 0;border-top:1px solid var(--line);}
+  .yslk-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .yslk-footer .tagline{font-size:12.5px;color:var(--muted);max-width:460px;}
+
+  .yslk-js .yslk-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
+  .yslk-js .yslk-reveal.is-visible{opacity:1;transform:none;}
+</style>
+
+<div class="wrap">
+  <nav class="yslk-nav">
+    <div class="yslk-brand">
+      <span class="logo">YSLK</span>
+      <span class="yslk-chip">System online</span>
+    </div>
+    <div class="yslk-navlinks">
+      <a href="/">Home</a><a href="/the-system/">The System</a><a href="/#products">Products</a>
+    </div>
+    <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
+  </nav>
+</div>
+
+<section class="yslk-intro">
+  <div class="wrap">
+    <p class="yslk-breadcrumb"><a href="/">Home</a> / The system</p>
+    <p class="eyebrow">The system</p>
+    <h1>Why this order, every time.</h1>
+    <p class="sub">Every engagement follows the same sequence, for every client, regardless of budget. Not because we're precious about process — because building or spending out of order is the single most common way small businesses waste marketing money.</p>
+  </div>
+</section>
+
+<section class="yslk-system">
+  <div class="wrap">
+    <p class="eyebrow">Full breakdown</p>
+    <h2>One audit. Three independent modules. Two sequential add-ons.</h2>
+    <div class="yslk-hierarchy">
+      <div class="yslk-h-node yslk-reveal">
+        <div class="name">AUDIT</div>
+        <span class="status yslk-status-cyan">mapped first</span>
+        <p class="desc">We map what's already live — website, ad accounts, tracking — before anything gets built or spent.</p>
+      </div>
+      <div class="yslk-h-connector"></div>
+      <div class="yslk-tier-group">
+        <div class="yslk-h-node yslk-reveal">
+          <div class="name">WEBSITE</div>
+          <span class="status yslk-status-yellow">modular</span>
+          <p class="desc">The foundation everything else points to.</p>
+        </div>
+        <div class="yslk-h-node yslk-reveal">
+          <div class="name">META</div>
+          <span class="status yslk-status-yellow">modular</span>
+          <p class="desc">Pages, pixel, and ad account — set up or untangled.</p>
+        </div>
+        <div class="yslk-h-node yslk-reveal">
+          <div class="name">GOOGLE</div>
+          <span class="status yslk-status-yellow">modular</span>
+          <p class="desc">Business profile, GA4, tag manager — wired and verified.</p>
+        </div>
+      </div>
+      <div class="yslk-h-connector"></div>
+      <div class="yslk-h-node yslk-reveal">
+        <div class="name">SEO &amp; VISIBILITY</div>
+        <span class="status yslk-status-cyan">add-on</span>
+        <p class="desc">Keyword and on-page work, once the base holds the weight.</p>
+      </div>
+      <div class="yslk-h-connector"></div>
+      <div class="yslk-h-node yslk-reveal">
+        <div class="name">GROWTH RETAINER</div>
+        <span class="status yslk-status-cyan">ongoing</span>
+        <p class="desc">Ongoing ad management, once everything's proven to work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="yslk-explain">
+  <div class="wrap yslk-explain-grid">
+    <div class="yslk-explain-card">
+      <h3>Why foundations come first</h3>
+      <p>Ad spend on top of a broken pixel or a website that doesn't convert just finds the leak faster. Every module downstream — SEO, paid ads, retargeting — depends on the foundation actually working, so we won't sell you stage three before stage one is solid. Website, Meta, and Google are independent of each other, which is why you can buy any one, any combination, or all three — but none of them jump ahead of the audit.</p>
+    </div>
+    <div class="yslk-explain-card">
+      <h3>What "done" looks like at each stage</h3>
+      <p>Every module has a clear finish line, not a vague sense of progress: tracking fires correctly and matches what's actually happening, accounts are structured the way an agency would want to inherit them, and access is clean. We don't call a stage finished until it passes the same checklist we'd want if it were our own business on the line.</p>
+    </div>
+  </div>
+</section>
+
+<section class="yslk-cta-band">
+  <div class="wrap">
+    <h2>Ready to find out where you actually stand?</h2>
+    <a class="btn btn-dark" href="/book-audit/">Book your audit</a>
+  </div>
+</section>
+
+<footer class="yslk-footer">
+  <div class="wrap">
+    <span class="logo">YSLK</span>
+    <p class="tagline">Empowering businesses to scale and automate their marketing for intelligent &amp; sustainable growth.</p>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  if (window.__yslkRevealInit) return;
+  window.__yslkRevealInit = true;
+  var root = document.currentScript.closest('.yslk-site');
+  if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  root.classList.add('yslk-js');
+  var targets = root.querySelectorAll('.yslk-reveal');
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  targets.forEach(function(el){ observer.observe(el); });
+})();
+</script>
+</div>
