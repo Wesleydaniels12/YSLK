@@ -97,11 +97,11 @@
 
   .mini-status{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
     text-transform:uppercase;padding:3px 9px;border-radius:999px;margin-bottom:12px;}
-  .mini-status.cyan{background:rgba(80,176,240,.14);color:#0B6FAE;}
+  .mini-status.cyan{background:var(--cyan);color:#fff;}
 
-  .icon{width:38px;height:38px;border-radius:10px;background:var(--mist);display:flex;
+  .icon{width:38px;height:38px;border-radius:10px;background:var(--cyan);display:flex;
     align-items:center;justify-content:center;color:var(--ink);flex-shrink:0;}
-  .icon svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;}
+  .icon svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:1.7;}
   .view{font-size:13px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:5px;}
   .view:after{content:"→";transition:transform .15s ease;}
 
@@ -119,22 +119,23 @@
   .feature-card:hover .feature-cta:after{transform:translateX(3px);}
   @media (max-width:640px){ .feature-card{flex-direction:column;align-items:flex-start;text-align:left;gap:16px;} }
 
-  /* module group — Website, Meta and Google are one decision (pick any combination), not three products */
-  .module-group{border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin-bottom:20px;}
+  /* module group — the main event: Website, Meta and Google are one decision, and this block carries the colour */
+  .module-group{border-radius:16px;padding:28px 32px;margin-bottom:20px;background:var(--cyan);}
   .group-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
-    color:var(--muted);margin-bottom:24px;}
+    color:var(--ink);opacity:.7;margin-bottom:24px;}
   .module-row{display:grid;grid-template-columns:repeat(3,1fr);}
   .module-item{padding:0 24px;}
   .module-item:first-child{padding-left:0;}
   .module-item:last-child{padding-right:0;}
-  .module-item:not(:first-child){border-left:1px solid var(--line);}
-  .module-item .icon{margin-bottom:14px;}
+  .module-item:not(:first-child){border-left:1px solid rgba(20,23,26,.15);}
+  .module-item .icon{background:var(--paper);margin-bottom:14px;}
+  .module-item .icon svg{stroke:var(--ink);}
   .module-item h3{font-size:15.5px;margin-bottom:6px;}
-  .module-item p{font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .module-item p{font-size:13px;color:var(--ink);margin-bottom:14px;}
   @media (max-width:760px){
     .module-row{grid-template-columns:1fr;gap:24px;}
     .module-item{padding:0;border-left:none !important;}
-    .module-item:not(:first-child){border-top:1px solid var(--line);padding-top:24px;}
+    .module-item:not(:first-child){border-top:1px solid rgba(20,23,26,.15);padding-top:24px;}
   }
 
   /* sequential add-ons — SEO then Growth, sold as a continuation, not a peer of the modules above */

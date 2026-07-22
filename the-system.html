@@ -71,8 +71,11 @@
 
   /* explainer blocks */
   .explain{padding:64px 0;}
-  .explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .explain-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
   @media (max-width:760px){ .explain-grid{grid-template-columns:1fr;} }
+  .explain-card{border:1px solid var(--line);border-radius:16px;padding:28px 32px;}
+  .explain-label{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--cyan);color:#fff;margin-bottom:14px;}
   .explain-card h3{font-size:18px;margin-bottom:12px;}
   .explain-card p{font-size:14.5px;color:var(--muted);line-height:1.65;}
 
@@ -158,10 +161,12 @@
 <section class="explain">
   <div class="wrap explain-grid">
     <div class="explain-card">
+      <span class="explain-label">The order</span>
       <h3>Why foundations come first</h3>
       <p>Ad spend on top of a broken pixel or a website that doesn't convert just finds the leak faster. Every module downstream — SEO, paid ads, retargeting — depends on the foundation actually working, so we won't sell you stage three before stage one is solid. Website, Meta, and Google are independent of each other, which is why you can buy any one, any combination, or all three — but none of them jump ahead of the audit.</p>
     </div>
     <div class="explain-card">
+      <span class="explain-label">The standard</span>
       <h3>What "done" looks like at each stage</h3>
       <p>Every module has a clear finish line, not a vague sense of progress: tracking fires correctly and matches what's actually happening, accounts are structured the way an agency would want to inherit them, and access is clean. We don't call a stage finished until it passes the same checklist we'd want if it were our own business on the line.</p>
     </div>

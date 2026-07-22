@@ -34,6 +34,8 @@
   .yslk-site .btn:hover{transform:translateY(-1px);}
   .yslk-site .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
   .yslk-site .btn-yellow{background:var(--yellow);color:var(--ink);}
+  .yslk-site .btn-dark{background:var(--ink);color:var(--paper);}
+  .yslk-site .btn-dark:hover{box-shadow:0 6px 18px rgba(20,23,26,.25);}
   .yslk-site .btn-yellow:hover{box-shadow:0 6px 18px rgba(244,192,5,.35);}
   .yslk-site .btn-full{width:100%;justify-content:center;}
   @media (prefers-reduced-motion: reduce){ .yslk-site *{transition:none !important;} }
@@ -59,7 +61,7 @@
 
   .yslk-steps{display:flex;flex-direction:column;gap:22px;}
   .yslk-step{display:flex;gap:14px;align-items:flex-start;}
-  .yslk-step .num{font-family:var(--mono);font-size:13px;color:var(--cyan-ink);background:rgba(80,176,240,.12);
+  .yslk-step .num{font-family:var(--mono);font-size:13px;color:#fff;background:var(--cyan);
     width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
   .yslk-step h3{font-size:15px;margin-bottom:4px;}
   .yslk-step p{font-size:13.5px;color:var(--muted);}
@@ -67,17 +69,17 @@
   .yslk-reassure{margin-top:32px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);}
   .yslk-reassure b{color:var(--ink);}
 
-  .yslk-form-card{background:var(--mist);border-radius:16px;padding:32px;}
+  .yslk-form-card{background:var(--cyan);border-radius:16px;padding:32px;}
   .yslk-site form{display:flex;flex-direction:column;gap:18px;}
   .yslk-field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:6px;}
-  .yslk-field .hint{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px;}
+  .yslk-field .hint{font-size:12px;color:rgba(20,23,26,.65);font-weight:400;margin-left:6px;}
   .yslk-field input, .yslk-field select{
     width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;
     font-size:14px;font-family:var(--body);color:var(--ink);background:var(--paper);
   }
-  .yslk-field input:focus, .yslk-field select:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent;}
+  .yslk-field input:focus, .yslk-field select:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:transparent;}
   .yslk-field input::placeholder{color:#9AA3AB;}
-  .yslk-form-note{font-size:12px;color:var(--muted);text-align:center;}
+  .yslk-form-note{font-size:12px;color:rgba(20,23,26,.7);text-align:center;}
 
   .yslk-footer{padding:36px 0;border-top:1px solid var(--line);}
   .yslk-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
@@ -161,7 +163,7 @@
             <option>All of it</option>
           </select>
         </div>
-        <button class="btn btn-yellow btn-full" type="submit">Send it</button>
+        <button class="btn btn-dark btn-full" type="submit">Send it</button>
         <p class="yslk-form-note">We reply within one business day.</p>
       </form>
     </div>
