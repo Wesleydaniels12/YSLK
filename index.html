@@ -59,7 +59,17 @@
   @media (max-width:760px){ .navlinks{display:none;} }
 
   /* hero */
-  .hero{padding:64px 0 72px;text-align:center;}
+  /* hero background image — swap images/hero-placeholder.svg for a real photo.
+     The scrim is a radial gradient (heaviest behind the text, lighter at the
+     edges) so the image reads at the corners while the text stays legible
+     regardless of what photo goes in. Once you've picked a real image, you
+     may want to tune the opacity values below to suit its tone. */
+  .hero{position:relative;padding:64px 0 72px;text-align:center;overflow:hidden;}
+  .hero-media{position:absolute;inset:0;z-index:0;}
+  .hero-media img{width:100%;height:100%;object-fit:cover;}
+  .hero-scrim{position:absolute;inset:0;z-index:1;
+    background:radial-gradient(ellipse 70% 65% at 50% 45%, rgba(255,255,255,.94) 0%, rgba(255,255,255,.82) 50%, rgba(255,255,255,.55) 100%);}
+  .hero > .wrap{position:relative;z-index:2;}
   .hero .eyebrow{margin-bottom:18px;}
   .hero-word{font-family:var(--display);font-weight:800;font-size:clamp(48px,10vw,96px);letter-spacing:.02em;
     color:var(--ink); line-height:1;}
@@ -173,6 +183,8 @@
 </div>
 
 <section class="hero">
+  <div class="hero-media"><img src="images/hero-placeholder.svg" alt=""></div>
+  <div class="hero-scrim"></div>
   <div class="wrap">
     <p class="eyebrow">Marketing systems, built properly</p>
     <div class="hero-word">YISLAAIK<span>!</span></div>

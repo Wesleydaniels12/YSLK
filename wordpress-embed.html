@@ -48,7 +48,17 @@
   @media (max-width:760px){ .yslk-navlinks{display:none;} }
 
   /* hero */
-  .yslk-hero{padding:64px 0 72px;text-align:center;}
+  /* hero background image — swap the placeholder <img> src for a real photo.
+     The scrim is a radial gradient (heaviest behind the text, lighter at the
+     edges) so the image reads at the corners while the text stays legible
+     regardless of what photo goes in. Once you've picked a real image, you
+     may want to tune the opacity values below to suit its tone. */
+  .yslk-hero{position:relative;padding:64px 0 72px;text-align:center;overflow:hidden;}
+  .yslk-hero-media{position:absolute;inset:0;z-index:0;}
+  .yslk-hero-media img{width:100%;height:100%;object-fit:cover;}
+  .yslk-hero-scrim{position:absolute;inset:0;z-index:1;
+    background:radial-gradient(ellipse 70% 65% at 50% 45%, rgba(255,255,255,.94) 0%, rgba(255,255,255,.82) 50%, rgba(255,255,255,.55) 100%);}
+  .yslk-hero > .wrap{position:relative;z-index:2;}
   .yslk-hero .eyebrow{margin-bottom:18px;}
   .yslk-hero-word{font-family:var(--display);font-weight:800;font-size:clamp(48px,10vw,96px);letter-spacing:.02em;
     color:var(--ink); line-height:1;}
@@ -164,6 +174,11 @@
 </div>
 
 <section class="yslk-hero" id="top">
+  <div class="yslk-hero-media">
+    <!-- TODO: replace this src with your uploaded photo's WordPress media URL -->
+    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiB2aWV3Qm94PSIwIDAgMTkyMCAxMDgwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRjNGNkY5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0UzRThFQyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNiZykiLz4KICA8cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSIxODcyIiBoZWlnaHQ9IjEwMzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0FFQjZCRSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIxNCAxMCIgcng9IjE2Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYwLDQ3MCkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhBOTdBMyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHJlY3QgeD0iLTkwIiB5PSItNjQiIHdpZHRoPSIxODAiIGhlaWdodD0iMTI4IiByeD0iMTAiLz4KICAgIDxjaXJjbGUgY3g9Ii00NiIgY3k9Ii0yNiIgcj0iMTQiLz4KICAgIDxwYXRoIGQ9Ik0gLTkwIDQ0IEwgLTIwIC0xMCBMIDMwIDMwIEwgNzAgMCBMIDkwIDIwIi8+CiAgPC9nPgogIDx0ZXh0IHg9Ijk2MCIgeT0iNjIwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM1QjY1NzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkhFUk8gSU1BR0UgUExBQ0VIT0xERVI8L3RleHQ+CiAgPHRleHQgeD0iOTYwIiB5PSI2NjIiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM4QTk3QTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJlY29tbWVuZGVkOiAxOTIwIMOXIDEwODAgb3IgbGFyZ2VyLCBsYW5kc2NhcGU8L3RleHQ+CiAgPHRleHQgeD0iOTYwIiB5PSI2OTQiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM4QTk3QTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlJlcGxhY2UgaW1hZ2VzL2hlcm8tcGxhY2Vob2xkZXIuc3ZnIHdpdGggeW91ciBwaG90bzwvdGV4dD4KPC9zdmc+Cg==" alt="">
+  </div>
+  <div class="yslk-hero-scrim"></div>
   <div class="wrap">
     <p class="eyebrow">Marketing systems, built properly</p>
     <div class="yslk-hero-word">YISLAAIK<span>!</span></div>
