@@ -15,6 +15,8 @@
     --yellow:#FFD600; --cyan:#00B8D4; --coral:#FF6B6B; --deep:#001F3F; --deep-line:rgba(255,255,255,.14);
     --muted:#5B6570;
     --display:'Orbitron',sans-serif; --body:'Montserrat',sans-serif; --mono:'JetBrains Mono',monospace;
+    --motion-enter:920ms; --motion-reveal:820ms; --motion-stagger:155ms; --motion-hover:280ms;
+    --motion-ease:cubic-bezier(.16,1,.3,1); --motion-distance:12px;
     font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;
   }
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
@@ -100,8 +102,80 @@
   .yslk-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
   .yslk-footer .tagline{font-size:12.5px;color:var(--muted);max-width:460px;}
 
-  .yslk-js .yslk-reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
-  .yslk-js .yslk-reveal.is-visible{opacity:1;transform:none;}
+
+  /* SITEWIDE MOTION — shared calm, premium language */
+  .yslk-site.yslk-page-motion-ready .yslk-reveal{opacity:0;transform:translateY(var(--motion-distance));
+    transition:opacity var(--motion-reveal) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease);}
+  .yslk-site.yslk-page-motion-ready .yslk-reveal.is-visible{opacity:1;transform:none;}
+  .yslk-site.yslk-page-motion-ready .yslk-motion-intro{opacity:0;transform:translateY(10px);}
+  .yslk-site.yslk-page-motion-ready.yslk-motion-started .yslk-motion-intro{
+    animation:yslk-page-enter var(--motion-enter) var(--motion-ease) forwards;
+    animation-delay:calc(var(--motion-order) * var(--motion-stagger));}
+  @keyframes yslk-page-enter{to{opacity:1;transform:none;}}
+
+  .yslk-site .yslk-p-hero,.yslk-site .yslk-page-head,.yslk-site .yslk-layout{overflow:hidden;}
+  .yslk-site .yslk-p-hero,.yslk-site .yslk-page-head,.yslk-site .yslk-layout{position:relative;isolation:isolate;}
+  .yslk-site .yslk-p-hero:before,.yslk-site .yslk-page-head:before,.yslk-site .yslk-layout:before{
+    content:"";position:absolute;inset:-18px -5vw;z-index:-1;pointer-events:none;opacity:.34;background:
+    radial-gradient(circle at 84% 22%,rgba(255,214,0,.09),transparent 24%),
+    radial-gradient(circle at 16% 34%,rgba(0,184,212,.11),transparent 30%),
+    linear-gradient(rgba(0,184,212,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,184,212,.055) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.72),transparent 90%);}
+  .yslk-site .yslk-p-hero .wrap,.yslk-site .yslk-page-head .wrap > *,.yslk-site .yslk-layout > *{position:relative;z-index:1;}
+
+  .yslk-site .yslk-img-placeholder,.yslk-site .yslk-tier,.yslk-site .yslk-why-card,
+  .yslk-site .yslk-stage-row,.yslk-site form{position:relative;}
+  .yslk-site .yslk-img-placeholder{overflow:hidden;}
+  .yslk-site .yslk-img-placeholder:after{content:"";position:absolute;right:14px;top:14px;width:38px;height:1px;
+    background:linear-gradient(90deg,var(--cyan),var(--yellow));box-shadow:0 6px 0 rgba(0,184,212,.2);
+    pointer-events:none;}
+  .yslk-site .yslk-tier,.yslk-site .yslk-why-card{overflow:hidden;isolation:isolate;
+    transition:border-color var(--motion-hover) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-site .yslk-tier:before,.yslk-site .yslk-why-card:before,.yslk-site form:before{
+    content:"";position:absolute;left:24px;top:0;width:48px;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--yellow));opacity:.75;}
+  .yslk-site .yslk-tier:after,.yslk-site .yslk-why-card:after{content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--cyan);opacity:0;transition:opacity var(--motion-hover) var(--motion-ease);pointer-events:none;}
+  .yslk-site .yslk-tier:hover,.yslk-site .yslk-tier:focus-within,
+  .yslk-site .yslk-why-card:hover,.yslk-site .yslk-why-card:focus-within{
+    border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,31,63,.11);}
+  .yslk-site .yslk-tier:hover:after,.yslk-site .yslk-tier:focus-within:after,
+  .yslk-site .yslk-why-card:hover:after,.yslk-site .yslk-why-card:focus-within:after{opacity:.055;}
+  .yslk-site.yslk-page-motion-ready .yslk-tier.yslk-reveal.is-visible:hover,
+  .yslk-site.yslk-page-motion-ready .yslk-why-card.yslk-reveal.is-visible:hover{transform:translateY(-3px);}
+  .yslk-site.yslk-page-motion-ready .yslk-chip-item.yslk-reveal.is-visible:hover{transform:translateY(-2px);}
+  .yslk-site .yslk-chip-item{transition:transform var(--motion-hover) var(--motion-ease),
+    background var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-site .yslk-chip-item:hover{transform:translateY(-2px);background:rgba(0,184,212,.1);
+    box-shadow:0 8px 18px rgba(0,31,63,.07);}
+  .yslk-site .yslk-stage-row{transition:padding-left var(--motion-hover) var(--motion-ease),
+    border-color var(--motion-hover) var(--motion-ease),background var(--motion-hover) var(--motion-ease);}
+  .yslk-site .yslk-stage-row:hover{padding-left:8px;border-color:var(--cyan);background:rgba(0,184,212,.035);}
+  .yslk-site form{transition:border-color var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-site form:focus-within{border-color:var(--cyan);box-shadow:0 16px 36px rgba(0,31,63,.09);}
+  .yslk-site .btn{transition:transform var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease),border-color var(--motion-hover) var(--motion-ease);}
+
+  @media (max-width:760px){
+    .yslk-site .yslk-p-hero:before,.yslk-site .yslk-page-head:before,.yslk-site .yslk-layout:before{
+      inset:-12px -24px;opacity:.25;background-size:auto,auto,38px 38px,38px 38px;}
+    .yslk-site .yslk-tier:hover,.yslk-site .yslk-tier:focus-within,
+    .yslk-site .yslk-why-card:hover,.yslk-site .yslk-why-card:focus-within{transform:translateY(-2px);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .yslk-site *{animation:none !important;transition:none !important;}
+    .yslk-site.yslk-page-motion-ready .yslk-reveal,
+    .yslk-site.yslk-page-motion-ready .yslk-motion-intro{opacity:1 !important;transform:none !important;}
+  }
+
+
+  .yslk-site .yslk-img-placeholder.yslk-image-filled{padding:0;border-style:solid;background:var(--ink);}
+  .yslk-site .yslk-img-placeholder.yslk-image-filled img{display:block;width:100%;height:100%;object-fit:cover;}
+
 </style>
 
 <div class="wrap">
@@ -124,9 +198,8 @@
       <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
       <span class="cta-note">An add-on once Website, Meta, or Google are already in place.</span>
     </div>
-    <div class="yslk-img-placeholder yslk-reveal" style="aspect-ratio:21/9;">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="10.5" r="1.7"></circle><path d="m21 16-5-4-4 3-3-2-5 4"></path></svg>
-      <p>IMAGE NEEDED — real ranking report or keyword research screenshot. Not stock.</p>
+    <div class="yslk-img-placeholder yslk-reveal yslk-image-filled" style="aspect-ratio:1672/941;">
+      <img src="images/product-seo.png" alt="SEO visibility dashboard displayed on a laptop">
     </div>
   </div>
 </section>
@@ -195,24 +268,40 @@
 </footer>
 </div>
 
+</div>
+
+
 <script>
 (function(){
-  if (window.__yslkRevealInit) return;
-  window.__yslkRevealInit = true;
-  var root = document.currentScript.closest('.yslk-site');
-  if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  root.classList.add('yslk-js');
-  var targets = root.querySelectorAll('.yslk-reveal');
-  if (!('IntersectionObserver' in window) || !targets.length) return;
-  var observer = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
+  var roots=document.querySelectorAll('.yslk-site:not([data-yslk-page-motion-ready])');
+  Array.prototype.forEach.call(roots,function(root){
+    root.setAttribute('data-yslk-page-motion-ready','true');
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var intro=Array.prototype.slice.call(root.querySelectorAll(
+      '.yslk-p-hero .yslk-breadcrumb,.yslk-p-hero .yslk-status,.yslk-p-hero h1,' +
+      '.yslk-p-hero .yslk-sub,.yslk-p-hero .sub,.yslk-p-hero .yslk-cta-row,.yslk-page-head .wrap > *,' +
+      '.yslk-layout .yslk-intro > *,.yslk-layout form'
+    ));
+    intro.forEach(function(element,index){
+      element.classList.add('yslk-motion-intro');
+      element.style.setProperty('--motion-order',index);
     });
-  }, { threshold: 0.15 });
-  targets.forEach(function(el){ observer.observe(el); });
+    var selected=root.querySelectorAll(
+      '.yslk-included h2,.yslk-included .wrap > p,.yslk-tiers-head,.yslk-cta-band .wrap,' +
+      '.yslk-why .yslk-img-placeholder,.yslk-stages > .wrap > .eyebrow'
+    );
+    Array.prototype.forEach.call(selected,function(element){element.classList.add('yslk-reveal');});
+    root.classList.add('yslk-page-motion-ready');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('yslk-motion-started');});});
+    var targets=Array.prototype.slice.call(root.querySelectorAll('.yslk-reveal'));
+    function show(element){element.classList.add('is-visible');}
+    if(reduced||!('IntersectionObserver' in window)){targets.forEach(show);return;}
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){show(entry.target);observer.unobserve(entry.target);}
+      });
+    },{threshold:.14,rootMargin:'0px 0px -5% 0px'});
+    targets.forEach(function(element){observer.observe(element);});
+  });
 })();
 </script>
-</div>

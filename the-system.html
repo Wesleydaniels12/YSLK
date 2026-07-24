@@ -18,6 +18,8 @@
     --yellow:#FFD600; --cyan:#00B8D4; --coral:#FF6B6B; --deep:#001F3F; --deep-line:rgba(255,255,255,.14);
     --muted:#5B6570;
     --display:'Orbitron',sans-serif; --body:'Montserrat',sans-serif; --mono:'JetBrains Mono',monospace;
+    --motion-enter:920ms; --motion-reveal:820ms; --motion-stagger:155ms; --motion-hover:280ms;
+    --motion-ease:cubic-bezier(.16,1,.3,1); --motion-distance:12px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -103,8 +105,94 @@
   footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
   footer .tagline{font-size:12.5px;color:var(--muted);max-width:460px;}
 
-  .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;}
-  .js .reveal.is-visible{opacity:1;transform:none;}
+
+  /* SITEWIDE MOTION — shared calm, premium language */
+  .motion-ready .reveal{opacity:0;transform:translateY(var(--motion-distance));
+    transition:opacity var(--motion-reveal) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease);}
+  .motion-ready .reveal.is-visible{opacity:1;transform:none;}
+  .motion-ready .motion-intro{opacity:0;transform:translateY(10px);}
+  .motion-ready.motion-started .motion-intro{animation:page-enter var(--motion-enter) var(--motion-ease) forwards;
+    animation-delay:calc(var(--motion-order) * var(--motion-stagger));}
+  @keyframes page-enter{to{opacity:1;transform:none;}}
+
+  .p-hero,.page-head,.layout{overflow:hidden;}
+  .p-hero,.page-head,.layout{position:relative;isolation:isolate;}
+  .p-hero:before,.page-head:before,.layout:before{content:"";position:absolute;inset:-18px -5vw;z-index:-1;
+    pointer-events:none;opacity:.34;background:
+    radial-gradient(circle at 84% 22%,rgba(255,214,0,.09),transparent 24%),
+    radial-gradient(circle at 16% 34%,rgba(0,184,212,.11),transparent 30%),
+    linear-gradient(rgba(0,184,212,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,184,212,.055) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.72),transparent 90%);}
+  .p-hero .wrap,.page-head > *,.layout > *{position:relative;z-index:1;}
+
+  .img-placeholder,.tier,.why-card,.stage-row,form{position:relative;}
+  .img-placeholder{overflow:hidden;}
+  .img-placeholder:after{content:"";position:absolute;right:14px;top:14px;width:38px;height:1px;
+    background:linear-gradient(90deg,var(--cyan),var(--yellow));box-shadow:0 6px 0 rgba(0,184,212,.2);
+    pointer-events:none;}
+  .tier,.why-card{overflow:hidden;isolation:isolate;transition:border-color var(--motion-hover) var(--motion-ease),
+    transform var(--motion-reveal) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease);}
+  .tier:before,.why-card:before,form:before{content:"";position:absolute;left:24px;top:0;width:48px;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--yellow));opacity:.75;}
+  .tier:after,.why-card:after{content:"";position:absolute;inset:0;z-index:-1;background:var(--cyan);opacity:0;
+    transition:opacity var(--motion-hover) var(--motion-ease);pointer-events:none;}
+  .tier:hover,.tier:focus-within,.why-card:hover,.why-card:focus-within{
+    border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,31,63,.11);}
+  .tier:hover:after,.tier:focus-within:after,.why-card:hover:after,.why-card:focus-within:after{opacity:.055;}
+  .motion-ready .tier.reveal.is-visible:hover,.motion-ready .why-card.reveal.is-visible:hover{transform:translateY(-3px);}
+  .motion-ready .chip.reveal.is-visible:hover{transform:translateY(-2px);}
+  .chip{transition:transform var(--motion-hover) var(--motion-ease),background var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .chip:hover{transform:translateY(-2px);background:rgba(0,184,212,.1);box-shadow:0 8px 18px rgba(0,31,63,.07);}
+  .stage-row{transition:padding-left var(--motion-hover) var(--motion-ease),
+    border-color var(--motion-hover) var(--motion-ease),background var(--motion-hover) var(--motion-ease);}
+  .stage-row:hover{padding-left:8px;border-color:var(--cyan);background:rgba(0,184,212,.035);}
+  form{transition:border-color var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease);}
+  form:focus-within{border-color:var(--cyan);box-shadow:0 16px 36px rgba(0,31,63,.09);}
+  .btn{transition:transform var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease),
+    border-color var(--motion-hover) var(--motion-ease);}
+  .cta-band .wrap{transition:opacity var(--motion-reveal) var(--motion-ease),
+    transform var(--motion-reveal) var(--motion-ease);}
+
+  @media (max-width:760px){
+    .p-hero:before,.page-head:before,.layout:before{inset:-12px -24px;opacity:.25;background-size:auto,auto,38px 38px,38px 38px;}
+    .tier:hover,.tier:focus-within,.why-card:hover,.why-card:focus-within{transform:translateY(-2px);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+    .motion-ready .reveal,.motion-ready .motion-intro{opacity:1 !important;transform:none !important;}
+  }
+
+
+  .img-placeholder.image-filled{padding:0;border-style:solid;background:var(--ink);}
+  .img-placeholder.image-filled img{display:block;width:100%;height:100%;object-fit:cover;}
+
+  /* cinematic system-tree sequence */
+  .hierarchy-replay{align-self:flex-end;margin-bottom:18px;background:transparent;color:var(--paper);
+    border:1px solid var(--deep-line);border-radius:999px;padding:8px 12px;cursor:pointer;
+    font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;
+    transition:border-color var(--motion-hover) var(--motion-ease),transform var(--motion-hover) var(--motion-ease);}
+  .hierarchy-replay:hover{border-color:var(--cyan);transform:translateY(-1px);}
+  .hierarchy-replay:active{transform:translateY(1px) scale(.98);}
+  .hierarchy-replay:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;}
+  .tree-ready .h-node{opacity:.42;transform:translateY(4px);
+    transition:opacity 700ms var(--motion-ease),transform 700ms var(--motion-ease),
+    border-color 500ms var(--motion-ease),background 500ms var(--motion-ease),box-shadow 500ms var(--motion-ease);}
+  .tree-ready .h-connector{transform:scaleY(0);transform-origin:top;
+    transition:transform 900ms var(--motion-ease),background 500ms var(--motion-ease);}
+  .tree-ready .h-node.tree-active{opacity:1;transform:translateY(-2px);border-color:var(--cyan);
+    background:rgba(0,184,212,.13);box-shadow:0 0 0 2px rgba(0,184,212,.26),0 0 28px rgba(0,184,212,.18);}
+  .tree-ready .h-node.tree-complete{opacity:1;transform:none;border-color:rgba(0,184,212,.38);}
+  .tree-ready .h-node.tree-complete .name:after{content:" ✓";color:var(--cyan);}
+  .tree-ready .h-connector.tree-connected{transform:scaleY(1);background:var(--cyan);}
+  @media (max-width:760px){.hierarchy-replay{align-self:center;}}
+  @media (prefers-reduced-motion:reduce){
+    .tree-ready .h-node{opacity:1 !important;transform:none !important;}
+    .tree-ready .h-connector{transform:scaleY(1) !important;}
+  }
+
 </style>
 </head>
 <body>
@@ -128,6 +216,7 @@
 
 <section class="hierarchy">
   <div class="wrap hierarchy-col">
+    <button class="hierarchy-replay" type="button" aria-label="Replay the YSLK system tree">Replay system</button>
     <div class="h-node reveal">
       <div class="name">AUDIT</div>
       <span class="status status-cyan">everyone starts here</span>
@@ -164,9 +253,8 @@
   </div>
 
   <div class="wrap" style="margin-top:34px;">
-    <div class="img-placeholder reveal" style="aspect-ratio:21/9;">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="8.5" cy="10.5" r="1.7"></circle><path d="m21 16-5-4-4 3-3-2-5 4"></path></svg>
-      <p>IMAGE NEEDED — a real gap report or dashboard screenshot in action. Not stock.</p>
+    <div class="img-placeholder reveal image-filled" style="aspect-ratio:1915/821;">
+      <img src="images/the-system.png" alt="The modular YSLK system displayed for a business owner" loading="lazy">
     </div>
   </div>
 </section>
@@ -216,22 +304,97 @@
   </div>
 </footer>
 
+
 <script>
 (function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.documentElement.classList.add('js');
-  var targets = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window) || !targets.length) return;
-  var observer = new IntersectionObserver(function(entries){
+  var page=document.documentElement;
+  if(page.dataset.yslkPageMotionReady)return;
+  page.dataset.yslkPageMotionReady='true';
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro=Array.prototype.slice.call(document.querySelectorAll(
+    '.p-hero .breadcrumb,.p-hero .status,.p-hero h1,.p-hero .sub,.p-hero .cta-row,' +
+    '.page-head > *,.layout .intro > *,.layout form'
+  ));
+  intro.forEach(function(element,index){
+    element.classList.add('motion-intro');
+    element.style.setProperty('--motion-order',index);
+  });
+  var selected=document.querySelectorAll(
+    '.included h2,.included .wrap > p,.tiers-head,.cta-band .wrap,' +
+    '.why .img-placeholder,.stages > .wrap > .eyebrow'
+  );
+  Array.prototype.forEach.call(selected,function(element){element.classList.add('reveal');});
+  page.classList.add('motion-ready');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){page.classList.add('motion-started');});});
+  var targets=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function show(element){element.classList.add('is-visible');}
+  if(reduced||!('IntersectionObserver' in window)){targets.forEach(show);return;}
+  var observer=new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
-      if (entry.isIntersecting){
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
+      if(entry.isIntersecting){show(entry.target);observer.unobserve(entry.target);}
     });
-  }, { threshold: 0.15 });
-  targets.forEach(function(el){ observer.observe(el); });
+  },{threshold:.14,rootMargin:'0px 0px -5% 0px'});
+  targets.forEach(function(element){observer.observe(element);});
 })();
 </script>
+
+<script>
+(function(){
+  var tree=document.querySelector('.hierarchy');
+  if(!tree||tree.dataset.yslkTreeReady)return;
+  tree.dataset.yslkTreeReady='true';
+  tree.classList.add('tree-ready');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes=Array.prototype.slice.call(tree.querySelectorAll('.h-node'));
+  var connectors=Array.prototype.slice.call(tree.querySelectorAll('.h-connector'));
+  var replay=tree.querySelector('.hierarchy-replay');
+  var timers=[];
+  var hasRun=false;
+  function clearTimers(){timers.forEach(window.clearTimeout);timers=[];}
+  function reset(){
+    clearTimers();
+    nodes.forEach(function(node){node.classList.remove('tree-active','tree-complete');});
+    connectors.forEach(function(connector){connector.classList.remove('tree-connected');});
+  }
+  function finish(){
+    nodes.forEach(function(node){node.classList.add('tree-complete');});
+    connectors.forEach(function(connector){connector.classList.add('tree-connected');});
+  }
+  function run(){
+    reset();
+    hasRun=true;
+    if(reduced){finish();return;}
+    var moments=[
+      {node:0,start:180,complete:1050},
+      {node:1,start:1800,complete:2600},
+      {node:2,start:3000,complete:3800},
+      {node:3,start:4200,complete:5000},
+      {node:4,start:6200,complete:7050},
+      {node:5,start:7900,complete:8800}
+    ];
+    [{connector:0,time:1350},{connector:1,time:5700},{connector:2,time:7450}].forEach(function(moment){
+      timers.push(window.setTimeout(function(){
+        if(connectors[moment.connector])connectors[moment.connector].classList.add('tree-connected');
+      },moment.time));
+    });
+    moments.forEach(function(moment){
+      timers.push(window.setTimeout(function(){nodes[moment.node].classList.add('tree-active');},moment.start));
+      timers.push(window.setTimeout(function(){
+        nodes[moment.node].classList.remove('tree-active');
+        nodes[moment.node].classList.add('tree-complete');
+      },moment.complete));
+    });
+  }
+  if(reduced||!('IntersectionObserver' in window)){run();}
+  else{
+    var observer=new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting&&!hasRun){run();observer.disconnect();}
+    },{threshold:.3});
+    observer.observe(tree);
+  }
+  if(replay)replay.addEventListener('click',run);
+})();
+</script>
+
 </body>
 </html>
