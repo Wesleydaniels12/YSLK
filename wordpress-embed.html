@@ -44,6 +44,20 @@
   .yslk-site .btn-dark:hover{box-shadow:0 6px 18px rgba(0,31,63,.25);}
 
   /* nav — badge logo */
+  .yslk-header-shell{
+    position:relative;z-index:5;
+    background:var(--paper);
+    box-shadow:0 12px 30px rgba(0,184,212,.16);
+  }
+  .yslk-header-shell:before{
+    content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+    background:linear-gradient(90deg,#00B8D4 0%,#23C8DC 48%,#00B8D4 100%);
+    box-shadow:0 2px 10px rgba(0,184,212,.32);
+  }
+  .yslk-header-shell:after{
+    content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(0,184,212,.12),transparent);
+  }
   .yslk-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;}
   .yslk-logo-badge{display:inline-flex;align-items:center;background:var(--ink);color:var(--cyan);
     padding:7px 14px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.08em;
@@ -51,7 +65,12 @@
   .yslk-logo-badge .bang{color:var(--yellow);}
   .yslk-navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted);}
   .yslk-navlinks a:hover{color:var(--ink);}
-  @media (max-width:760px){ .yslk-navlinks{display:none;} }
+  @media (min-width:561px) and (max-width:760px){
+    .yslk-nav{gap:10px;}
+    .yslk-navlinks{gap:12px;font-size:11px;}
+    .yslk-nav .btn{padding:11px 14px;font-size:12px;}
+  }
+  @media (max-width:560px){ .yslk-navlinks{display:none;} }
 
   /* hero */
   .yslk-hero{padding:64px 0 72px;text-align:center;}
@@ -136,10 +155,57 @@
   .yslk-cta-band{background:var(--yellow);padding:56px 0;text-align:center;}
   .yslk-cta-band h2{font-size:clamp(22px,3vw,30px);margin-bottom:20px;}
 
-  .yslk-footer{padding:36px 0;border-top:1px solid var(--line);}
-  .yslk-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-  .yslk-footer .tagline{font-size:12.5px;color:var(--muted);max-width:460px;}
-  .yslk-footer .yslk-logo-badge{font-size:15px;}
+  .yslk-footer{position:relative;overflow:hidden;background:var(--deep);color:var(--paper);padding:64px 0 24px;
+    border-top:2px solid var(--cyan);}
+  .yslk-footer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+    background:radial-gradient(circle at 12% 15%,rgba(0,184,212,.2),transparent 28%),
+      linear-gradient(90deg,transparent 0 74%,rgba(0,184,212,.06) 74% 74.15%,transparent 74.15%);}
+  .yslk-footer .wrap{position:relative;}
+  .yslk-footer-grid{display:grid;grid-template-columns:1.45fr .8fr 1fr 1.15fr;gap:42px;padding-bottom:48px;}
+  .yslk-footer-brand .yslk-logo-badge{font-size:15px;margin-bottom:18px;}
+  .yslk-footer-tagline{font-size:13px;line-height:1.7;color:#B8C5D0;max-width:330px;margin-bottom:22px;}
+  .yslk-footer-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:16px;}
+  .yslk-footer-links{display:grid;gap:11px;}
+  .yslk-footer-links a,.yslk-footer-contact a{font-size:13px;color:#C7D1D9;transition:color var(--motion-hover) var(--motion-ease),
+    transform var(--motion-hover) var(--motion-ease);}
+  .yslk-footer-links a:hover,.yslk-footer-contact a:hover{color:var(--paper);transform:translateX(3px);}
+  .yslk-footer-contact{display:grid;gap:10px;margin-bottom:18px;}
+  .yslk-footer-socials{display:flex;gap:9px;margin-top:18px;}
+  .yslk-footer-socials a{width:36px;height:36px;border:1px solid rgba(0,184,212,.38);border-radius:9px;
+    display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);
+    background:rgba(255,255,255,.035);transition:transform var(--motion-hover) var(--motion-ease),
+    background var(--motion-hover) var(--motion-ease),border-color var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-footer-socials a:hover{transform:translateY(-3px);background:rgba(0,184,212,.13);border-color:var(--cyan);
+    box-shadow:0 8px 20px rgba(0,184,212,.15);}
+  .yslk-footer-bottom{border-top:1px solid var(--deep-line);padding-top:22px;display:flex;align-items:center;
+    justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px;color:#8999A7;}
+  .yslk-footer-legal{display:flex;gap:20px;flex-wrap:wrap;}
+  .yslk-footer-legal a:hover{color:var(--cyan);}
+  @media (min-width:681px) and (max-width:900px){
+    .yslk-footer{padding:38px 0 20px;}
+    .yslk-footer-grid{grid-template-columns:1.2fr 1fr 1fr;gap:24px;padding-bottom:28px;}
+    .yslk-footer-explore{display:none;}
+    .yslk-footer-brand .btn{display:none;}
+    .yslk-footer-tagline{font-size:12px;line-height:1.6;margin-bottom:0;}
+    .yslk-footer-links{gap:8px;}
+    .yslk-footer-links a,.yslk-footer-contact a{font-size:12px;}
+    .yslk-footer-kicker{margin-bottom:11px;}
+    .yslk-footer-socials{margin-top:13px;}
+    .yslk-footer-bottom{padding-top:16px;}
+  }
+  @media (min-width:561px) and (max-width:680px){
+    .yslk-footer{padding:38px 0 20px;}
+    .yslk-footer-grid{grid-template-columns:1.15fr 1fr;gap:28px;padding-bottom:28px;}
+    .yslk-footer-explore{display:none;}
+    .yslk-footer-brand .btn{display:none;}
+    .yslk-footer-stack{grid-column:1/-1;}
+    .yslk-footer-stack .yslk-footer-links{grid-template-columns:repeat(3,1fr);gap:8px 18px;}
+    .yslk-footer-tagline{font-size:12px;margin-bottom:0;}
+  }
+  @media (max-width:560px){.yslk-footer{padding-top:48px;}.yslk-footer-grid{grid-template-columns:1fr;gap:32px;}
+    .yslk-footer-bottom{align-items:flex-start;flex-direction:column;}.yslk-footer-socials a{width:40px;height:40px;}}
 
   /* progressive-enhancement scroll reveal */
   .yslk-site.yslk-motion-ready .yslk-reveal{opacity:0;transform:translateY(var(--motion-distance));
@@ -263,19 +329,21 @@
     .yslk-site .yslk-system-progress:after{transform:scaleX(1);}
   }
 
-  .yslk-site .yslk-img-placeholder.yslk-image-filled{padding:0;border-style:solid;background:var(--ink);}
+  .yslk-site .yslk-img-placeholder.yslk-image-filled{padding:0;border-style:solid;background:var(--ink);overflow:hidden;}
   .yslk-site .yslk-img-placeholder.yslk-image-filled img{display:block;width:100%;height:100%;object-fit:cover;}
 
 </style>
 
-<div class="wrap">
-  <nav class="yslk-nav">
-    <a class="yslk-logo-badge" href="/">YSLK<span class="bang">!</span></a>
-    <div class="yslk-navlinks">
-      <a href="/">Home</a><a href="/the-system/">The System</a><a href="/#products">Products</a>
-    </div>
-    <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
-  </nav>
+<div class="yslk-header-shell">
+  <div class="wrap">
+    <nav class="yslk-nav">
+      <a class="yslk-logo-badge" href="/">YSLK<span class="bang">!</span></a>
+      <div class="yslk-navlinks">
+        <a href="/">Home</a><a href="/the-system/">The System</a><a href="/#products">Products</a>
+      </div>
+      <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
+    </nav>
+  </div>
 </div>
 
 <section class="yslk-hero">
@@ -443,10 +511,55 @@
   </div>
 </section>
 
-<footer class="yslk-footer">
+<footer class="yslk-footer" id="yslk-site-footer">
   <div class="wrap">
-    <span class="yslk-logo-badge">YSLK<span class="bang">!</span></span>
-    <p class="tagline">Automate. Grow. Repeat. — we take the marketing chaos off your plate, so you can get back to running the business.</p>
+    <div class="yslk-footer-grid">
+      <div class="yslk-footer-brand">
+        <span class="yslk-logo-badge">YSLK<span class="bang">!</span></span>
+        <p class="yslk-footer-tagline">We build marketing systems that help South African businesses automate the chaos, grow with confidence and keep moving forward.</p>
+        <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
+      </div>
+      <div class="yslk-footer-explore">
+        <p class="yslk-footer-kicker">Explore</p>
+        <div class="yslk-footer-links">
+          <a href="/">Home</a>
+          <a href="/the-system/">The System</a>
+          <a href="/#products">Products</a>
+          <a href="/book-audit/">Book an audit</a>
+        </div>
+      </div>
+      <div class="yslk-footer-stack">
+        <p class="yslk-footer-kicker">Your stack</p>
+        <div class="yslk-footer-links">
+          <a href="/services/website/">Website</a>
+          <a href="/services/meta/">Meta</a>
+          <a href="/services/google/">Google</a>
+          <a href="/services/seo/">SEO &amp; visibility</a>
+          <a href="/services/growth/">Growth retainer</a>
+        </div>
+      </div>
+      <div class="yslk-footer-connect">
+        <p class="yslk-footer-kicker">Let’s talk</p>
+        <div class="yslk-footer-contact">
+          <a href="mailto:hello@yslk.co.za">hello@yslk.co.za</a>
+          <a href="tel:+270000000000">+27 (0) 00 000 0000</a>
+        </div>
+        <p class="yslk-footer-kicker">Follow along</p>
+        <div class="yslk-footer-socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="yslk-footer-bottom">
+      <p>© 2026 YSLK! All rights reserved.</p>
+      <div class="yslk-footer-legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms</a>
+        <a href="#">POPIA</a>
+      </div>
+    </div>
   </div>
 </footer>
 </div>

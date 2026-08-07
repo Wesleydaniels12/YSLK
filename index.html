@@ -54,6 +54,20 @@
   .btn-outline{background:transparent;color:var(--paper);border:1.5px solid var(--deep-line);}
 
   /* nav — badge logo: navy frame with clipped corners, echoing a vehicle emblem */
+  .header-shell{
+    position:relative;z-index:5;
+    background:var(--paper);
+    box-shadow:0 12px 30px rgba(0,184,212,.16);
+  }
+  .header-shell:before{
+    content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+    background:linear-gradient(90deg,#00B8D4 0%,#23C8DC 48%,#00B8D4 100%);
+    box-shadow:0 2px 10px rgba(0,184,212,.32);
+  }
+  .header-shell:after{
+    content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;pointer-events:none;
+    background:linear-gradient(to bottom,rgba(0,184,212,.12),transparent);
+  }
   nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;}
   .logo-badge{display:inline-flex;align-items:center;background:var(--ink);color:var(--cyan);
     padding:7px 14px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
@@ -61,7 +75,12 @@
   .logo-badge .bang{color:var(--yellow);}
   .navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted);}
   .navlinks a:hover{color:var(--ink);}
-  @media (max-width:760px){ .navlinks{display:none;} }
+  @media (min-width:561px) and (max-width:760px){
+    nav{gap:10px;}
+    .navlinks{gap:12px;font-size:11px;}
+    nav .btn{padding:11px 14px;font-size:12px;}
+  }
+  @media (max-width:560px){ .navlinks{display:none;} }
 
   /* hero */
   .hero{padding:64px 0 72px;text-align:center;}
@@ -146,10 +165,57 @@
   .cta-band{background:var(--yellow);padding:56px 0;text-align:center;}
   .cta-band h2{font-size:clamp(22px,3vw,30px);margin-bottom:20px;}
 
-  footer{padding:36px 0;border-top:1px solid var(--line);}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-  footer .tagline{font-size:12.5px;color:var(--muted);max-width:460px;}
-  footer .logo-badge{font-size:15px;}
+  footer{position:relative;overflow:hidden;background:var(--deep);color:var(--paper);padding:64px 0 24px;
+    border-top:2px solid var(--cyan);}
+  footer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+    background:radial-gradient(circle at 12% 15%,rgba(0,184,212,.2),transparent 28%),
+      linear-gradient(90deg,transparent 0 74%,rgba(0,184,212,.06) 74% 74.15%,transparent 74.15%);}
+  footer .wrap{position:relative;}
+  .footer-grid{display:grid;grid-template-columns:1.45fr .8fr 1fr 1.15fr;gap:42px;padding-bottom:48px;}
+  .footer-brand .logo-badge{font-size:15px;margin-bottom:18px;}
+  .footer-tagline{font-size:13px;line-height:1.7;color:#B8C5D0;max-width:330px;margin-bottom:22px;}
+  .footer-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:16px;}
+  .footer-links{display:grid;gap:11px;}
+  .footer-links a,.footer-contact a{font-size:13px;color:#C7D1D9;transition:color var(--motion-hover) var(--motion-ease),
+    transform var(--motion-hover) var(--motion-ease);}
+  .footer-links a:hover,.footer-contact a:hover{color:var(--paper);transform:translateX(3px);}
+  .footer-contact{display:grid;gap:10px;margin-bottom:18px;}
+  .footer-socials{display:flex;gap:9px;margin-top:18px;}
+  .footer-socials a{width:36px;height:36px;border:1px solid rgba(0,184,212,.38);border-radius:9px;
+    display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);
+    background:rgba(255,255,255,.035);transition:transform var(--motion-hover) var(--motion-ease),
+    background var(--motion-hover) var(--motion-ease),border-color var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .footer-socials a:hover{transform:translateY(-3px);background:rgba(0,184,212,.13);border-color:var(--cyan);
+    box-shadow:0 8px 20px rgba(0,184,212,.15);}
+  .footer-bottom{border-top:1px solid var(--deep-line);padding-top:22px;display:flex;align-items:center;
+    justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px;color:#8999A7;}
+  .footer-legal{display:flex;gap:20px;flex-wrap:wrap;}
+  .footer-legal a:hover{color:var(--cyan);}
+  @media (min-width:681px) and (max-width:900px){
+    footer{padding:38px 0 20px;}
+    .footer-grid{grid-template-columns:1.2fr 1fr 1fr;gap:24px;padding-bottom:28px;}
+    .footer-explore{display:none;}
+    .footer-brand .btn{display:none;}
+    .footer-tagline{font-size:12px;line-height:1.6;margin-bottom:0;}
+    .footer-links{gap:8px;}
+    .footer-links a,.footer-contact a{font-size:12px;}
+    .footer-kicker{margin-bottom:11px;}
+    .footer-socials{margin-top:13px;}
+    .footer-bottom{padding-top:16px;}
+  }
+  @media (min-width:561px) and (max-width:680px){
+    footer{padding:38px 0 20px;}
+    .footer-grid{grid-template-columns:1.15fr 1fr;gap:28px;padding-bottom:28px;}
+    .footer-explore{display:none;}
+    .footer-brand .btn{display:none;}
+    .footer-stack{grid-column:1/-1;}
+    .footer-stack .footer-links{grid-template-columns:repeat(3,1fr);gap:8px 18px;}
+    .footer-tagline{font-size:12px;margin-bottom:0;}
+  }
+  @media (max-width:560px){footer{padding-top:48px;}.footer-grid{grid-template-columns:1fr;gap:32px;}
+    .footer-bottom{align-items:flex-start;flex-direction:column;}.footer-socials a{width:40px;height:40px;}}
 
   /* progressive-enhancement scroll reveal — see script below */
   .motion-ready .reveal{opacity:0;transform:translateY(var(--motion-distance));
@@ -264,21 +330,23 @@
     .system-progress:after{transform:scaleX(1);}
   }
 
-  .img-placeholder.image-filled{padding:0;border-style:solid;background:var(--ink);}
+  .img-placeholder.image-filled{padding:0;border-style:solid;background:var(--ink);overflow:hidden;}
   .img-placeholder.image-filled img{display:block;width:100%;height:100%;object-fit:cover;}
 
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <nav>
-    <a class="logo-badge" href="index.html">YSLK<span class="bang">!</span></a>
-    <div class="navlinks">
-      <a href="index.html">Home</a><a href="the-system.html">The System</a><a href="index.html#products">Products</a>
-    </div>
-    <a class="btn btn-yellow" href="book-audit.html">Book your audit</a>
-  </nav>
+<div class="header-shell">
+  <div class="wrap">
+    <nav>
+      <a class="logo-badge" href="index.html">YSLK<span class="bang">!</span></a>
+      <div class="navlinks">
+        <a href="index.html">Home</a><a href="the-system.html">The System</a><a href="index.html#products">Products</a>
+      </div>
+      <a class="btn btn-yellow" href="book-audit.html">Book your audit</a>
+    </nav>
+  </div>
 </div>
 
 <section class="hero">
@@ -446,10 +514,55 @@
   </div>
 </section>
 
-<footer>
+<footer id="site-footer">
   <div class="wrap">
-    <span class="logo-badge">YSLK<span class="bang">!</span></span>
-    <p class="tagline">Automate. Grow. Repeat. — we take the marketing chaos off your plate, so you can get back to running the business.</p>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-badge">YSLK<span class="bang">!</span></span>
+        <p class="footer-tagline">We build marketing systems that help South African businesses automate the chaos, grow with confidence and keep moving forward.</p>
+        <a class="btn btn-yellow" href="book-audit.html">Book your audit</a>
+      </div>
+      <div class="footer-explore">
+        <p class="footer-kicker">Explore</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="the-system.html">The System</a>
+          <a href="index.html#products">Products</a>
+          <a href="book-audit.html">Book an audit</a>
+        </div>
+      </div>
+      <div class="footer-stack">
+        <p class="footer-kicker">Your stack</p>
+        <div class="footer-links">
+          <a href="product-website.html">Website</a>
+          <a href="product-meta.html">Meta</a>
+          <a href="product-google.html">Google</a>
+          <a href="product-seo.html">SEO &amp; visibility</a>
+          <a href="product-growth.html">Growth retainer</a>
+        </div>
+      </div>
+      <div class="footer-connect">
+        <p class="footer-kicker">Let’s talk</p>
+        <div class="footer-contact">
+          <a href="mailto:hello@yslk.co.za">hello@yslk.co.za</a>
+          <a href="tel:+270000000000">+27 (0) 00 000 0000</a>
+        </div>
+        <p class="footer-kicker">Follow along</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 YSLK! All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms</a>
+        <a href="#">POPIA</a>
+      </div>
+    </div>
   </div>
 </footer>
 
