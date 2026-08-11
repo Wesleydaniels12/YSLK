@@ -1,0 +1,380 @@
+<!--
+  YSLK! — Book an Audit, portable build for WordPress.
+  Paste into a single Custom HTML block (or Elementor/Divi HTML widget) on
+  its own WordPress page. Scoped under .yslk-site exactly like the other
+  portable builds so it never conflicts with them if the theme ever renders
+  more than one on the same page.
+
+  The form has no backend wired up — point its action/handler at whatever
+  you use on the live site (Fluent Forms, WPForms, Formspree, a serverless
+  function, etc.) before publishing. Search "TODO".
+-->
+<div class="yslk-site yslk-audit-page">
+<style>
+  .yslk-site{
+    --ink:#001F3F; --paper:#FFFFFF; --mist:#F3F6F9; --line:#E3E8EC;
+    --yellow:#FFD600; --cyan:#00B8D4; --coral:#FF6B6B; --deep:#001F3F; --deep-line:rgba(255,255,255,.14);
+    --muted:#5B6570;
+    --display:'Orbitron',sans-serif; --body:'Montserrat',sans-serif; --mono:'JetBrains Mono',monospace;
+    --motion-enter:920ms; --motion-reveal:820ms; --motion-stagger:155ms; --motion-hover:280ms;
+    --motion-ease:cubic-bezier(.16,1,.3,1); --motion-distance:12px;
+    font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+  .yslk-site *{box-sizing:border-box;}
+  .yslk-site h1,.yslk-site h2,.yslk-site h3{margin:0;font-weight:800;letter-spacing:-0.01em;}
+  .yslk-site p{margin:0;}
+  .yslk-site a{color:inherit;text-decoration:none;}
+  .yslk-site .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  .yslk-site .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+  .yslk-site .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:700;
+    font-size:14px;padding:13px 22px;border-radius:8px;border:none;cursor:pointer;
+    transition:transform var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease);
+  }
+  .yslk-site .btn:hover{transform:translateY(-1px);}
+  .yslk-site .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+  .yslk-site .btn-yellow{background:var(--yellow);color:var(--ink);}
+  .yslk-site .btn-yellow:hover{box-shadow:0 6px 18px rgba(255,214,0,.35);}
+  .yslk-site .btn-full{width:100%;}
+  @media (prefers-reduced-motion: reduce){ .yslk-site *{transition:none !important;} }
+
+  .yslk-nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px;}
+  .yslk-logo-badge{display:inline-flex;align-items:center;background:var(--ink);color:var(--cyan);
+    padding:7px 14px;font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.08em;
+    clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);}
+  .yslk-logo-badge .bang{color:var(--yellow);}
+  .yslk-navlinks{display:flex;align-items:center;gap:28px;font-size:14px;font-weight:500;color:var(--muted);}
+  .yslk-navlinks a:hover{color:var(--ink);}
+  .yslk-menu-toggle{display:none;width:40px;height:40px;padding:0;border:1px solid rgba(0,184,212,.34);border-radius:9px;background:var(--paper);color:var(--ink);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:4px;}
+  .yslk-menu-toggle span{display:block;width:17px;height:1.5px;border-radius:999px;background:currentColor;transition:transform 360ms var(--motion-ease),opacity 240ms var(--motion-ease);}
+  .yslk-nav.yslk-menu-open .yslk-menu-toggle span:nth-child(1){transform:translateY(5.5px) rotate(45deg);}
+  .yslk-nav.yslk-menu-open .yslk-menu-toggle span:nth-child(2){opacity:0;}
+  .yslk-nav.yslk-menu-open .yslk-menu-toggle span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg);}
+  @media (max-width:560px){
+    .yslk-nav{gap:10px;}.yslk-nav>.btn{padding:10px 12px;font-size:11px;}.yslk-menu-toggle{display:inline-flex;flex:none;}
+    .yslk-navlinks{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 2px);display:grid;gap:0;padding:8px;background:rgba(255,255,255,.98);border:1px solid rgba(0,184,212,.24);border-radius:0 0 12px 12px;box-shadow:0 18px 36px rgba(0,31,63,.14);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity 320ms var(--motion-ease),transform 320ms var(--motion-ease),visibility 0s linear 320ms;}
+    .yslk-navlinks a{padding:13px 14px;border-radius:8px;font-size:13px;color:var(--ink);}
+    .yslk-nav.yslk-menu-open .yslk-navlinks{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s;}
+  }
+
+  .yslk-status{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(0,184,212,.14);color:#036672;}
+
+  .yslk-layout{padding:44px 0 72px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  @media (max-width:860px){ .yslk-layout{grid-template-columns:1fr;gap:32px;} }
+
+  .yslk-intro h1{font-size:clamp(26px,4vw,38px);margin:14px 0 14px;}
+  .yslk-intro p{font-size:15px;color:var(--muted);margin-bottom:24px;max-width:440px;}
+  .yslk-reassure{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+  .yslk-reassure-item{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);}
+  .yslk-reassure-item svg{width:16px;height:16px;stroke:var(--cyan);fill:none;stroke-width:2;flex-shrink:0;margin-top:2px;}
+
+  .yslk-img-placeholder{border:2px dashed var(--cyan);border-radius:14px;background:var(--mist);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    gap:10px;padding:24px;margin-top:28px;}
+  .yslk-img-placeholder svg{width:26px;height:26px;stroke:var(--cyan);fill:none;stroke-width:1.6;}
+  .yslk-img-placeholder p{font-family:var(--mono);font-size:11px;letter-spacing:.02em;line-height:1.6;
+    color:var(--muted);max-width:320px;}
+
+  .yslk-site form{border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:18px;}
+  .yslk-field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+  .yslk-field input, .yslk-field select{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;
+    font-family:var(--body);font-size:14px;color:var(--ink);background:var(--paper);
+  }
+  .yslk-field input:focus, .yslk-field select:focus{outline:2px solid var(--cyan);outline-offset:1px;border-color:transparent;}
+  .yslk-field .hint{font-size:12px;color:var(--muted);margin-top:5px;}
+
+  /* SITEWIDE MOTION — shared calm, premium language */
+  .yslk-site.yslk-page-motion-ready .yslk-reveal{opacity:0;transform:translateY(var(--motion-distance));
+    transition:opacity var(--motion-reveal) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease);}
+  .yslk-site.yslk-page-motion-ready .yslk-reveal.is-visible{opacity:1;transform:none;}
+  .yslk-site.yslk-page-motion-ready .yslk-motion-intro{opacity:0;transform:translateY(10px);}
+  .yslk-site.yslk-page-motion-ready.yslk-motion-started .yslk-motion-intro{
+    animation:yslk-page-enter var(--motion-enter) var(--motion-ease) forwards;
+    animation-delay:calc(var(--motion-order) * var(--motion-stagger));}
+  @keyframes yslk-page-enter{to{opacity:1;transform:none;}}
+
+  .yslk-site .yslk-p-hero,.yslk-site .yslk-page-head,.yslk-site .yslk-layout{overflow:hidden;}
+  .yslk-site .yslk-p-hero,.yslk-site .yslk-page-head,.yslk-site .yslk-layout{position:relative;isolation:isolate;}
+  .yslk-site .yslk-p-hero:before,.yslk-site .yslk-page-head:before,.yslk-site .yslk-layout:before{
+    content:"";position:absolute;inset:-18px -5vw;z-index:-1;pointer-events:none;opacity:.34;background:
+    radial-gradient(circle at 84% 22%,rgba(255,214,0,.09),transparent 24%),
+    radial-gradient(circle at 16% 34%,rgba(0,184,212,.11),transparent 30%),
+    linear-gradient(rgba(0,184,212,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,184,212,.055) 1px,transparent 1px);
+    background-size:auto,auto,44px 44px,44px 44px;
+    mask-image:linear-gradient(to bottom,rgba(0,0,0,.72),transparent 90%);}
+  .yslk-site .yslk-p-hero .wrap,.yslk-site .yslk-page-head .wrap > *,.yslk-site .yslk-layout > *{position:relative;z-index:1;}
+
+  .yslk-site .yslk-img-placeholder,.yslk-site .yslk-tier,.yslk-site .yslk-why-card,
+  .yslk-site .yslk-stage-row,.yslk-site form{position:relative;}
+  .yslk-site .yslk-img-placeholder{overflow:hidden;}
+  .yslk-site .yslk-img-placeholder:after{content:"";position:absolute;right:14px;top:14px;width:38px;height:1px;
+    background:linear-gradient(90deg,var(--cyan),var(--yellow));box-shadow:0 6px 0 rgba(0,184,212,.2);
+    pointer-events:none;}
+  .yslk-site .yslk-tier,.yslk-site .yslk-why-card{overflow:hidden;isolation:isolate;
+    transition:border-color var(--motion-hover) var(--motion-ease),transform var(--motion-reveal) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-site .yslk-tier:before,.yslk-site .yslk-why-card:before,.yslk-site form:before{
+    content:"";position:absolute;left:24px;top:0;width:48px;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--yellow));opacity:.75;}
+  .yslk-site .yslk-tier:after,.yslk-site .yslk-why-card:after{content:"";position:absolute;inset:0;z-index:-1;
+    background:var(--cyan);opacity:0;transition:opacity var(--motion-hover) var(--motion-ease);pointer-events:none;}
+  .yslk-site .yslk-tier:hover,.yslk-site .yslk-tier:focus-within,
+  .yslk-site .yslk-why-card:hover,.yslk-site .yslk-why-card:focus-within{
+    border-color:var(--cyan);transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,31,63,.13);}
+  .yslk-site .yslk-tier:hover:after,.yslk-site .yslk-tier:focus-within:after,
+  .yslk-site .yslk-why-card:hover:after,.yslk-site .yslk-why-card:focus-within:after{opacity:.075;}
+  .yslk-site.yslk-page-motion-ready .yslk-tier.yslk-reveal.is-visible:hover,
+  .yslk-site.yslk-page-motion-ready .yslk-why-card.yslk-reveal.is-visible:hover{transform:translateY(-3px);}
+  .yslk-site.yslk-page-motion-ready .yslk-chip-item.yslk-reveal.is-visible:hover{transform:translateY(-2px);}
+  .yslk-site .yslk-chip-item{transition:transform var(--motion-hover) var(--motion-ease),
+    background var(--motion-hover) var(--motion-ease),box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-site .yslk-chip-item:hover{transform:translateY(-2px);background:rgba(0,184,212,.14);
+    box-shadow:0 10px 22px rgba(0,31,63,.09);}
+  .yslk-site .yslk-stage-row{transition:padding-left var(--motion-hover) var(--motion-ease),
+    border-color var(--motion-hover) var(--motion-ease),background var(--motion-hover) var(--motion-ease);}
+  .yslk-site .yslk-stage-row:hover{padding-left:8px;border-color:var(--cyan);background:rgba(0,184,212,.06);}
+  .yslk-site form{transition:border-color var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-site form:hover,.yslk-site form:focus-within{border-color:var(--cyan);box-shadow:0 16px 36px rgba(0,31,63,.1);}
+  .yslk-site .btn{transition:transform var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease),border-color var(--motion-hover) var(--motion-ease);}
+
+  @media (max-width:760px){
+    .yslk-site .yslk-p-hero:before,.yslk-site .yslk-page-head:before,.yslk-site .yslk-layout:before{
+      inset:-12px -24px;opacity:.25;background-size:auto,auto,38px 38px,38px 38px;}
+    .yslk-site .yslk-tier:hover,.yslk-site .yslk-tier:focus-within,
+    .yslk-site .yslk-why-card:hover,.yslk-site .yslk-why-card:focus-within{transform:translateY(-2px);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .yslk-site *{animation:none !important;transition:none !important;}
+    .yslk-site.yslk-page-motion-ready .yslk-reveal,
+    .yslk-site.yslk-page-motion-ready .yslk-motion-intro{opacity:1 !important;transform:none !important;}
+  }
+
+
+  .yslk-site .yslk-img-placeholder.yslk-image-filled{padding:0;border-style:solid;background:var(--ink);overflow:hidden;}
+  .yslk-site .yslk-img-placeholder.yslk-image-filled img{display:block;width:100%;height:100%;object-fit:cover;}
+
+.yslk-footer{position:relative;overflow:hidden;background:var(--deep);color:var(--paper);padding:64px 0 24px;
+    border-top:2px solid var(--cyan);}
+  .yslk-footer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;
+    background:radial-gradient(circle at 12% 15%,rgba(0,184,212,.2),transparent 28%),
+      linear-gradient(90deg,transparent 0 74%,rgba(0,184,212,.06) 74% 74.15%,transparent 74.15%);}
+  .yslk-footer .wrap{position:relative;}
+  .yslk-footer-grid{display:grid;grid-template-columns:1.45fr .8fr 1fr 1.15fr;gap:42px;padding-bottom:48px;}
+  .yslk-footer-brand .yslk-logo-badge{font-size:15px;margin-bottom:18px;}
+  .yslk-footer-tagline{font-size:13px;line-height:1.7;color:#B8C5D0;max-width:330px;margin-bottom:22px;}
+  .yslk-footer-brand .btn{margin-top:8px;}
+  .yslk-footer-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:16px;}
+  .yslk-footer-links{display:grid;gap:11px;}
+  .yslk-footer-links a,.yslk-footer-contact a{font-size:13px;color:#C7D1D9;transition:color var(--motion-hover) var(--motion-ease),
+    transform var(--motion-hover) var(--motion-ease);}
+  .yslk-footer-links a:hover,.yslk-footer-contact a:hover{color:var(--paper);transform:translateX(3px);}
+  .yslk-footer-contact{display:grid;gap:10px;margin-bottom:18px;}
+  .yslk-footer-socials{display:flex;gap:9px;margin-top:18px;}
+  .yslk-footer-socials a{width:36px;height:36px;border:1px solid rgba(0,184,212,.38);border-radius:9px;
+    display:grid;place-items:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--cyan);
+    background:rgba(255,255,255,.035);transition:transform var(--motion-hover) var(--motion-ease),
+    background var(--motion-hover) var(--motion-ease),border-color var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease);}
+  .yslk-footer-socials a:hover{transform:translateY(-3px);background:rgba(0,184,212,.13);border-color:var(--cyan);
+    box-shadow:0 8px 20px rgba(0,184,212,.15);}
+  .yslk-footer-bottom{border-top:1px solid var(--deep-line);padding-top:22px;display:flex;align-items:center;
+    justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11px;color:#8999A7;}
+  .yslk-footer-legal{display:flex;gap:20px;flex-wrap:wrap;}
+  .yslk-footer-legal a:hover{color:var(--cyan);}
+  @media (min-width:681px) and (max-width:900px){
+    .yslk-footer{padding:38px 0 20px;}
+    .yslk-footer-grid{grid-template-columns:1.2fr 1fr 1fr;gap:24px;padding-bottom:28px;}
+    .yslk-footer-explore{display:none;}
+    .yslk-footer-brand .btn{display:none;}
+    .yslk-footer-tagline{font-size:12px;line-height:1.6;margin-bottom:0;}
+    .yslk-footer-links{gap:8px;}
+    .yslk-footer-links a,.yslk-footer-contact a{font-size:12px;}
+    .yslk-footer-kicker{margin-bottom:11px;}
+    .yslk-footer-socials{margin-top:13px;}
+    .yslk-footer-bottom{padding-top:16px;}
+  }
+  @media (min-width:561px) and (max-width:680px){
+    .yslk-footer{padding:38px 0 20px;}
+    .yslk-footer-grid{grid-template-columns:1.15fr 1fr;gap:28px;padding-bottom:28px;}
+    .yslk-footer-explore{display:none;}
+    .yslk-footer-brand .btn{display:none;}
+    .yslk-footer-stack{grid-column:1/-1;}
+    .yslk-footer-stack .yslk-footer-links{grid-template-columns:repeat(3,1fr);gap:8px 18px;}
+    .yslk-footer-tagline{font-size:12px;margin-bottom:0;}
+  }
+  @media (max-width:560px){.yslk-footer{padding-top:48px;}.yslk-footer-grid{grid-template-columns:1fr;gap:32px;}
+    .yslk-footer-bottom{align-items:flex-start;flex-direction:column;}.yslk-footer-socials a{width:40px;height:40px;}}
+
+
+</style>
+
+<div class="wrap">
+  <nav class="yslk-nav">
+    <a class="yslk-logo-badge" href="/">YSLK<span class="bang">!</span></a>
+    <div class="yslk-navlinks">
+      <a href="/">Home</a><a href="/the-system/">The System</a><a href="/#products">Products</a>
+    </div>
+    <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
+    <button class="yslk-menu-toggle" type="button" aria-expanded="false" aria-label="Open navigation menu"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div class="yslk-layout">
+    <div class="yslk-intro">
+      <span class="yslk-status">Entry point</span>
+      <h1>Book your audit.</h1>
+      <p>Sharp-sharp — tell us what's going on, we'll take it from there. No account gets touched, changed, or spent on until you've seen exactly where the gaps are.</p>
+
+      <div class="yslk-reassure">
+        <div class="yslk-reassure-item">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
+          Nothing gets created from scratch if something usable already exists.
+        </div>
+        <div class="yslk-reassure-item">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
+          You'll get a straight gap report, not a sales pitch dressed up as one.
+        </div>
+        <div class="yslk-reassure-item">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg>
+          No obligation to buy anything else afterward.
+        </div>
+      </div>
+
+      <div class="yslk-img-placeholder yslk-image-filled" style="aspect-ratio:1448/1086;">
+      <img src="https://yslk.co.za/wp-content/uploads/2026/08/book-audit.png" alt="YSLK audit specialist speaking with a client">
+    </div>
+    </div>
+
+    <!-- TODO: point this form at your handler (Fluent Forms, WPForms, Formspree, etc.) before publishing -->
+    <form>
+      <div class="yslk-field">
+        <label for="yslk-biz">Business name</label>
+        <input id="yslk-biz" type="text" name="business" placeholder="e.g. Corner Cafe Pretoria">
+      </div>
+      <div class="yslk-field">
+        <label for="yslk-site-url">Website (if you have one)</label>
+        <input id="yslk-site-url" type="url" name="website" placeholder="https://">
+      </div>
+      <div class="yslk-field">
+        <label for="yslk-whatsapp">WhatsApp or phone number</label>
+        <input id="yslk-whatsapp" type="tel" name="whatsapp" placeholder="e.g. 082 000 0000">
+      </div>
+      <div class="yslk-field">
+        <label for="yslk-need">What do you think you need?</label>
+        <select id="yslk-need" name="need">
+          <option>Not sure — that's what the audit is for</option>
+          <option>Website</option>
+          <option>Meta</option>
+          <option>Google</option>
+          <option>SEO</option>
+        </select>
+        <p class="hint">Take a guess — the audit will confirm it either way.</p>
+      </div>
+      <button type="submit" class="btn btn-yellow btn-full">Book your audit</button>
+    </form>
+  </div>
+</div>
+
+<footer class="yslk-footer" id="yslk-site-footer">
+  <div class="wrap">
+    <div class="yslk-footer-grid">
+      <div class="yslk-footer-brand">
+        <span class="yslk-logo-badge">YSLK<span class="bang">!</span></span>
+        <p class="yslk-footer-tagline">We build marketing systems that help South African businesses automate the chaos, grow with confidence and keep moving forward.</p>
+        <a class="btn btn-yellow" href="/book-audit/">Book your audit</a>
+      </div>
+      <div class="yslk-footer-explore">
+        <p class="yslk-footer-kicker">Explore</p>
+        <div class="yslk-footer-links">
+          <a href="/">Home</a>
+          <a href="/the-system/">The System</a>
+          <a href="/#products">Products</a>
+          <a href="/book-audit/">Book an audit</a>
+        </div>
+      </div>
+      <div class="yslk-footer-stack">
+        <p class="yslk-footer-kicker">Your stack</p>
+        <div class="yslk-footer-links">
+          <a href="/services/website/">Website</a>
+          <a href="/services/meta/">Meta</a>
+          <a href="/services/google/">Google</a>
+          <a href="/services/seo/">SEO &amp; visibility</a>
+          <a href="/services/growth/">Growth retainer</a>
+        </div>
+      </div>
+      <div class="yslk-footer-connect">
+        <p class="yslk-footer-kicker">Let’s talk</p>
+        <div class="yslk-footer-contact">
+          <a href="mailto:hello@yslk.co.za">hello@yslk.co.za</a>
+          <a href="tel:+270000000000">+27 (0) 00 000 0000</a>
+        </div>
+        <p class="yslk-footer-kicker">Follow along</p>
+        <div class="yslk-footer-socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+    <div class="yslk-footer-bottom">
+      <p>© 2026 YSLK! All rights reserved.</p>
+      <div class="yslk-footer-legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms</a>
+        <a href="#">POPIA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+
+<script>
+(function(){
+  var roots=document.querySelectorAll('.yslk-site:not([data-yslk-page-motion-ready])');
+  Array.prototype.forEach.call(roots,function(root){
+    root.setAttribute('data-yslk-page-motion-ready','true');
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nav=root.querySelector('.yslk-nav');
+    var menuToggle=root.querySelector('.yslk-menu-toggle');
+    function closeMenu(returnFocus){if(!nav||!menuToggle)return;nav.classList.remove('yslk-menu-open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Open navigation menu');if(returnFocus)menuToggle.focus();}
+    if(nav&&menuToggle){
+      menuToggle.addEventListener('click',function(){var opening=!nav.classList.contains('yslk-menu-open');nav.classList.toggle('yslk-menu-open',opening);menuToggle.setAttribute('aria-expanded',String(opening));menuToggle.setAttribute('aria-label',opening?'Close navigation menu':'Open navigation menu');});
+      Array.prototype.forEach.call(nav.querySelectorAll('.yslk-navlinks a'),function(link){link.addEventListener('click',function(){closeMenu(false);});});
+      root.addEventListener('keydown',function(event){if(event.key==='Escape')closeMenu(true);});
+      window.addEventListener('resize',function(){if(window.innerWidth>560)closeMenu(false);});
+    }
+    var intro=Array.prototype.slice.call(root.querySelectorAll(
+      '.yslk-p-hero .yslk-status,.yslk-p-hero h1,' +
+      '.yslk-p-hero .yslk-sub,.yslk-p-hero .sub,.yslk-p-hero .yslk-cta-row,.yslk-page-head .wrap > *,' +
+      '.yslk-layout .yslk-intro > *,.yslk-layout form'
+    ));
+    intro.forEach(function(element,index){
+      element.classList.add('yslk-motion-intro');
+      element.style.setProperty('--motion-order',index);
+    });
+    var selected=root.querySelectorAll(
+      '.yslk-included h2,.yslk-included .wrap > p,.yslk-tiers-head,.yslk-cta-band .wrap,' +
+      '.yslk-why .yslk-img-placeholder,.yslk-stages > .wrap > .eyebrow'
+    );
+    Array.prototype.forEach.call(selected,function(element){element.classList.add('yslk-reveal');});
+    root.classList.add('yslk-page-motion-ready');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.add('yslk-motion-started');});});
+    var targets=Array.prototype.slice.call(root.querySelectorAll('.yslk-reveal'));
+    function show(element){element.classList.add('is-visible');}
+    if(reduced||!('IntersectionObserver' in window)){targets.forEach(show);return;}
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){show(entry.target);observer.unobserve(entry.target);}
+      });
+    },{threshold:.14,rootMargin:'0px 0px -5% 0px'});
+    targets.forEach(function(element){observer.observe(element);});
+  });
+})();
+</script>
